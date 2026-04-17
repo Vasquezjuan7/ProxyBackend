@@ -12,7 +12,7 @@ import java.util.Map;
  * Controller to expose microservice operations through the Logging Proxy.
  */
 @RestController
-@RequestMapping("/api/services")
+@RequestMapping({"/api/services", "/services"})
 @CrossOrigin(origins = "*")
 public class ProxyController {
 

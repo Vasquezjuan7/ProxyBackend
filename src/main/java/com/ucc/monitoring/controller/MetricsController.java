@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  * Now powered by the H2 Database for real-time audit persistence.
  */
 @RestController
-@RequestMapping("/api/metrics")
+@RequestMapping({"/api/metrics", "/metrics"})
 @CrossOrigin(origins = "*")
 public class MetricsController {
 
