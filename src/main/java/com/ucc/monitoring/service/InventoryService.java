@@ -10,6 +10,11 @@ public class InventoryService implements MicroserviceProxy<String> {
 
     @Override
     public String execute(String operation, Object... params) {
+        // Simulate random failures (15% rate) for observability testing
+        if (Math.random() < 0.15) {
+            throw new RuntimeException("Inventory Database Connection Refused: " + operation.toUpperCase());
+        }
+        
         // Simulate business logic
         try { Thread.sleep((long) (Math.random() * 500)); } catch (InterruptedException e) {}
         

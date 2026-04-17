@@ -14,8 +14,8 @@ public class PaymentService implements MicroserviceProxy<String> {
         // Simulate business logic
         try { Thread.sleep((long) (Math.random() * 1000)); } catch (InterruptedException e) {}
 
-        // Requirement: 10% of calls to PaymentService fail intentionally
-        if (Math.random() < 0.10) {
+        // Requirement: 20% of calls to PaymentService fail for testing
+        if (Math.random() < 0.20) {
             throw new RuntimeException("Payment Gateway Timeout: Unable to authorize transaction.");
         }
 

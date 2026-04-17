@@ -10,6 +10,11 @@ public class OrderService implements MicroserviceProxy<String> {
 
     @Override
     public String execute(String operation, Object... params) {
+        // Simulate random failures (15% rate) for observability testing
+        if (Math.random() < 0.15) {
+            throw new RuntimeException("Order Processing Fault: Queue saturated during " + operation.toUpperCase());
+        }
+
         // Simulate business logic
         try { Thread.sleep((long) (Math.random() * 800)); } catch (InterruptedException e) {}
 
